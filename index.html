@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สิทธิประโยชน์ประกันสังคม มาตรา 33 - คู่มือฉบับสมบูรณ์</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800;900&family=Sarabun:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B1D3A;
+  --navy-light: #132D54;
+  --blue: #2563EB;
+  --blue-glow: #3B82F6;
+  --sky: #60A5FA;
+  --teal: #0D9488;
+  --teal-light: #14B8A6;
+  --gold: #F59E0B;
+  --gold-light: #FBBF24;
+  --coral: #EF4444;
+  --green: #10B981;
+  --purple: #8B5CF6;
+  --surface: #F0F4F8;
+  --surface-dark: #E2E8F0;
+  --text: #1E293B;
+  --text-muted: #64748B;
+  --white: #FFFFFF;
+  --card-shadow: 0 4px 24px rgba(11,29,58,0.08);
+  --card-shadow-hover: 0 8px 40px rgba(11,29,58,0.14);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+  background: var(--surface);
+  color: var(--text);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, #1a3a6a 100%);
+  color: var(--white);
+  padding: 80px 24px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(13,148,136,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 6px 20px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 1;
+}
+.hero h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 800;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+  letter-spacing: -0.5px;
+}
+.hero h1 span { color: var(--gold-light); }
+.hero p {
+  font-size: 17px;
+  opacity: 0.85;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  font-weight: 300;
+}
+
+/* Nav */
+.sticky-nav {
+  background: var(--white);
+  border-bottom: 1px solid #E2E8F0;
+  padding: 0 16px;
+  overflow-x: auto;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  -webkit-overflow-scrolling: touch;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.nav-inner {
+  display: flex;
+  gap: 4px;
+  max-width: 900px;
+  margin: 0 auto;
+  min-width: max-content;
+}
+.nav-inner a {
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+}
+.nav-inner a:hover, .nav-inner a.active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+
+/* Container */
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Section */
+.section {
+  padding: 48px 0;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.section-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.section-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.section-header p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Cards */
+.card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(226,232,240,0.6);
+  transition: box-shadow 0.3s;
+}
+.card:hover { box-shadow: var(--card-shadow-hover); }
+.card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+.card p, .card li {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #334155;
+}
+
+/* Info Box */
+.info-box {
+  background: linear-gradient(135deg, #EFF6FF, #F0F9FF);
+  border-left: 4px solid var(--blue);
+  border-radius: 0 12px 12px 0;
+  padding: 20px 24px;
+  margin: 16px 0;
+}
+.info-box.warning {
+  background: linear-gradient(135deg, #FFF7ED, #FFFBEB);
+  border-left-color: var(--gold);
+}
+.info-box.success {
+  background: linear-gradient(135deg, #ECFDF5, #F0FDF4);
+  border-left-color: var(--green);
+}
+.info-box.danger {
+  background: linear-gradient(135deg, #FEF2F2, #FFF1F2);
+  border-left-color: var(--coral);
+}
+.info-box strong { color: var(--navy); }
+
+/* Table */
+.table-wrap {
+  overflow-x: auto;
+  margin: 16px 0;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+thead { background: var(--navy); color: var(--white); }
+th {
+  padding: 14px 16px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #F1F5F9;
+}
+tbody tr:hover { background: #F8FAFC; }
+tbody tr:last-child td { border-bottom: none; }
+
+/* Stats Grid */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.stat-card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(226,232,240,0.6);
+}
+.stat-card .num {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.stat-card .label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Steps */
+.step-list { counter-reset: step; }
+.step-item {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 18px;
+  align-items: flex-start;
+}
+.step-num {
+  counter-increment: step;
+  width: 36px;
+  height: 36px;
+  background: var(--blue);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.step-content { flex: 1; }
+.step-content h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.step-content p {
+  font-size: 14px;
+  color: #475569;
+}
+
+/* Tags */
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 2px 4px 2px 0;
+}
+.tag-blue { background: #DBEAFE; color: #1D4ED8; }
+.tag-green { background: #D1FAE5; color: #065F46; }
+.tag-gold { background: #FEF3C7; color: #92400E; }
+.tag-red { background: #FEE2E2; color: #991B1B; }
+.tag-purple { background: #EDE9FE; color: #5B21B6; }
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #CBD5E1, transparent);
+  margin: 8px 0;
+}
+
+/* Source Box */
+.source-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-top: 20px;
+}
+.source-box h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.source-box a {
+  display: block;
+  font-size: 13px;
+  color: var(--blue);
+  text-decoration: none;
+  padding: 4px 0;
+  word-break: break-all;
+  line-height: 1.6;
+}
+.source-box a:hover { text-decoration: underline; }
+
+/* Footer */
+.footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 40px 24px;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 40px;
+}
+.footer strong { color: var(--gold-light); }
+
+/* Highlight */
+.hl { color: var(--blue); font-weight: 600; }
+.hl-gold { color: #B45309; font-weight: 600; }
+.hl-green { color: #047857; font-weight: 600; }
+.hl-red { color: #DC2626; font-weight: 600; }
+
+ul.clean { list-style: none; padding: 0; }
+ul.clean li { padding: 6px 0 6px 24px; position: relative; }
+ul.clean li::before {
+  content: '▸';
+  position: absolute;
+  left: 4px;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 60px 20px 48px; }
+  .card { padding: 22px 18px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .section { padding: 36px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">📋 อัปเดตข้อมูล พ.ค. 2569</div>
+  <h1>สิทธิประโยชน์<span>ประกันสังคม</span><br>มาตรา 33</h1>
+  <p>คู่มือฉบับสมบูรณ์สำหรับพนักงานประจำ ครอบคลุมทุกสิทธิที่คุณควรรู้ พร้อมข้อมูลอ้างอิงจากแหล่งที่เชื่อถือได้</p>
+</div>
+
+<!-- STICKY NAV -->
+<div class="sticky-nav">
+  <div class="nav-inner">
+    <a href="#section1">💰 เงินสมทบ</a>
+    <a href="#section2">📉 ว่างงาน/เกษียณ</a>
+    <a href="#section3">🦷 ทันตกรรม</a>
+    <a href="#section4">🏥 เจ็บป่วย</a>
+    <a href="#section5">🎁 สิทธิอื่นๆ</a>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ==================== SECTION 1 ==================== -->
+<div class="section" id="section1">
+  <div class="section-header">
+    <div class="section-icon" style="background:#DBEAFE;color:#1D4ED8;">💰</div>
+    <div>
+      <h2>1. การหักเงินสมทบและเพดานการจ่าย</h2>
+      <p>ทำไมต้องหัก? หักเท่าไหร่? เงินไปไหน?</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>อัตราการหักเงินสมทบ</h3>
+    <p>ผู้ประกันตนมาตรา 33 คือลูกจ้างหรือพนักงานบริษัทเอกชนทั่วไป ซึ่งจะถูกหักเงินสมทบเข้ากองทุนประกันสังคมทุกเดือนในอัตรา <span class="hl">5% ของเงินเดือน</span> โดยนายจ้างจะจ่ายสมทบอีก 5% เท่ากัน และรัฐบาลร่วมสมทบอีกส่วนหนึ่ง</p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num" style="color:var(--blue);">5%</div>
+        <div class="label">อัตราหักจากเงินเดือน</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" style="color:var(--coral);">875 บ.</div>
+        <div class="label">จ่ายสูงสุด/เดือน (ปี 2569)</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" style="color:var(--gold);">17,500 บ.</div>
+        <div class="label">เพดานค่าจ้างใหม่ ปี 2569</div>
+      </div>
+    </div>
+
+    <div class="info-box danger">
+      <strong>🔥 เปลี่ยนแปลงแล้ว! ตั้งแต่ 1 ม.ค. 2569:</strong><br>
+      ปรับเพดานค่าจ้างจาก 15,000 บาท เป็น <strong>17,500 บาท</strong> ทำให้เงินสมทบสูงสุดเพิ่มจาก 750 บาท เป็น <strong>875 บาท/เดือน</strong> (เพิ่ม 125 บาท) ตามกฎกระทรวง ที่ประกาศในราชกิจจานุเบกษา 12 ธ.ค. 2568 ฐานค่าจ้างขั้นต่ำยังคงอยู่ที่ 1,650 บาท
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>ไทม์ไลน์การปรับเพดานค่าจ้าง (ระบบบันได 3 ขั้น)</h3>
+    <p>สำนักงานประกันสังคมปรับเพดานค่าจ้างขั้นสูงแบบขั้นบันได 3 ระยะ เพื่อให้สิทธิประโยชน์เพียงพอต่อค่าครองชีพ:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ช่วงปี</th><th>เพดานค่าจ้าง</th><th>เงินสมทบสูงสุด/เดือน</th><th>สถานะ</th></tr>
+        </thead>
+        <tbody>
+          <tr style="background:#FEF3C7;"><td><strong>2569 – 2571 (ปัจจุบัน)</strong></td><td><strong>17,500 บาท</strong></td><td><strong>875 บาท</strong></td><td><span class="tag tag-green">มีผลบังคับใช้แล้ว</span></td></tr>
+          <tr><td>2572 – 2574</td><td>20,000 บาท</td><td>1,000 บาท</td><td><span class="tag tag-gold">รอบังคับใช้</span></td></tr>
+          <tr><td>2575 เป็นต้นไป</td><td>23,000 บาท</td><td>1,150 บาท</td><td><span class="tag tag-gold">รอบังคับใช้</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>เงินที่หักไปถูกจัดสรรอย่างไร?</h3>
+    <p>เงินสมทบ 5% ที่หักจากเงินเดือน (สูงสุด 875 บาท ตั้งแต่ปี 2569) จะถูกแบ่งเป็น 3 ส่วน:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ส่วนที่</th><th>อัตรา</th><th>จำนวนสูงสุด (ปี 2569)</th><th>คุ้มครองกรณี</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>1.5%</td><td>262.50 บาท</td><td>เจ็บป่วย, ทุพพลภาพ, เสียชีวิต, คลอดบุตร</td></tr>
+          <tr><td>2</td><td>0.5%</td><td>87.50 บาท</td><td>ว่างงาน</td></tr>
+          <tr><td>3</td><td>3.0%</td><td>525 บาท</td><td>สงเคราะห์บุตร + ชราภาพ <span class="tag tag-green">เงินออม</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box success">
+      <strong>💡 เงินส่วนที่ 3 (3% = 525 บาท) คือ "เงินออม"</strong><br>
+      เงินส่วนนี้รวมกับส่วนที่นายจ้างจ่ายสมทบ จะสะสมไว้และได้รับคืนเมื่ออายุครบ 55 ปีบริบูรณ์ พร้อมผลตอบแทนจากการลงทุน (ปี 2567 อัตราผลตอบแทนอยู่ที่ 2.81% ต่อปี)
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>ทำไมต้องบังคับหักเงินสมทบ?</h3>
+    <ul class="clean">
+      <li><strong>สร้างหลักประกันความมั่นคง</strong> — เป็นระบบที่รัฐจัดตั้งขึ้นเพื่อคุ้มครองแรงงานเมื่อเกิดเหตุการณ์ไม่คาดคิด ทั้งเจ็บป่วย ว่างงาน คลอดบุตร หรือเกษียณอายุ</li>
+      <li><strong>กระจายรายได้และความเสี่ยง</strong> — ผู้มีรายได้สูงช่วยอุดหนุนผู้มีรายได้น้อย ทำให้ทุกคนมีสวัสดิการพื้นฐานเท่าเทียมกัน</li>
+      <li><strong>ออมเงินเพื่อชราภาพ</strong> — 60% ของเงินสมทบ (ส่วนที่ 3) เป็นเงินออมที่จะได้รับคืนพร้อมผลตอบแทนเมื่อเกษียณ</li>
+      <li><strong>เป็นกฎหมายบังคับ</strong> — ตาม พ.ร.บ. ประกันสังคม พ.ศ. 2533 สถานประกอบการที่มีลูกจ้างตั้งแต่ 1 คนขึ้นไป ต้องขึ้นทะเบียนให้ลูกจ้าง</li>
+    </ul>
+  </div>
+
+  <div class="source-box">
+    <h4>🔗 แหล่งอ้างอิงหัวข้อที่ 1</h4>
+    <a href="https://gcc.go.th/2025/12/14/สำนักงานประกันสังคม-แจ-29/" target="_blank">• ศูนย์ข้อมูลข่าวสารฯ — สปส. แจ้งปรับเพดานฐานค่าจ้างใหม่ ม.33 เริ่ม 1 ม.ค. 2569</a>
+    <a href="https://www.krungsri.com/th/krungsri-the-coach/life/good-life/sso-section-33-rate-increase" target="_blank">• กรุงศรี — อัปเดตเงินสมทบ ม.33 สูตรใหม่ ปี 2569</a>
+    <a href="https://www.finnomena.com/z-admin/social-security-new-rule/" target="_blank">• Finnomena — ประกันสังคมปรับสูตรใหม่ หักเงินสมทบเพิ่ม เริ่มปี 2569</a>
+    <a href="https://flowaccount.com/blog/new-social-security-ceiling-2026/" target="_blank">• FlowAccount — ประกันสังคมเพดานใหม่ ปี 2569 จ่ายเพิ่มกี่บาท</a>
+    <a href="https://www.tcc.or.th/tcc_media/social-security-rights-69/" target="_blank">• สภาองค์กรของผู้บริโภค — ปี 2569 จ่ายประกันสังคมเพิ่ม ได้สิทธิอะไรเพิ่ม</a>
+    <a href="https://www.senate.go.th/view/386/News/จันทราIssue/287/TH-TH" target="_blank">• วุฒิสภา — ประกันสังคม "สิทธิ" ที่มนุษย์เงินเดือนต้องรู้</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ==================== SECTION 2 ==================== -->
+<div class="section" id="section2">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FEF3C7;color:#92400E;">📉</div>
+    <div>
+      <h2>2. เกษียณ / ตกงาน — ได้เงินอย่างไร?</h2>
+      <p>สิทธิกรณีว่างงาน, เงินบำเหน็จ-บำนาญชราภาพ</p>
+    </div>
+  </div>
+
+  <!-- ว่างงาน -->
+  <div class="card">
+    <h3>🔴 กรณีว่างงาน (ถูกเลิกจ้าง / ลาออก)</h3>
+    <p><strong>เงื่อนไข:</strong> ต้องจ่ายเงินสมทบมาแล้วไม่น้อยกว่า 6 เดือน ภายใน 15 เดือนก่อนวันว่างงาน และต้องลงทะเบียนภายใน 30 วันนับจากวันสิ้นสุดการจ้างงาน</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>กรณี</th><th>เงินทดแทน</th><th>ระยะเวลาสูงสุด</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-red">ถูกเลิกจ้าง</span></td>
+            <td><strong>60%</strong> ของค่าจ้างรายวัน<br><span style="font-size:12px;color:var(--teal);">(ปรับจาก 50% ตั้งแต่ 28 มิ.ย. 2568)</span><br>สูงสุด 8,750 บ./เดือน (เพดาน 17,500 บ.)</td>
+            <td>180 วัน (6 เดือน) ต่อปี</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-gold">ลาออกเอง / หมดสัญญา</span></td>
+            <td><strong>30%</strong> ของค่าจ้างเฉลี่ย<br>สูงสุด 4,375 บ./เดือน (เพดาน 17,500 บ.)</td>
+            <td>90 วัน (3 เดือน) ต่อปี</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box success">
+      <strong>✅ สิทธิเพิ่มขึ้นจากเพดานใหม่ปี 2569:</strong> เนื่องจากเพดานค่าจ้างปรับจาก 15,000 เป็น 17,500 บาท เงินทดแทนกรณีว่างงานจึงเพิ่มขึ้นตามไปด้วย เช่น กรณีเลิกจ้าง (60%) จากเดิมสูงสุด 9,000 บ./เดือน เป็น 10,500 บ./เดือน (คำนวณจากค่าจ้างรายวัน)
+    </div>
+
+    <h3 style="margin-top:24px;">ขั้นตอนการลงทะเบียนว่างงาน</h3>
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>เข้าเว็บไซต์กรมการจัดหางาน</h4>
+          <p>ไปที่ <a href="https://e-service.doe.go.th" target="_blank" style="color:var(--blue);">e-service.doe.go.th</a> แล้วลงทะเบียนหรือเข้าสู่ระบบ</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>ยินยอมเปิดเผยข้อมูล</h4>
+          <p>กรอกชื่อ-นามสกุล เลขบัตรประชาชน และอีเมล จากนั้นกดตกลงยินยอม</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>เลือก "ขึ้นทะเบียนว่างงาน"</h4>
+          <p>กรอกข้อมูลวุฒิการศึกษา สถานะ (เลิกจ้าง/ลาออก) แนบสำเนาบัญชีธนาคารออมทรัพย์</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>รายงานตัวตามกำหนด</h4>
+          <p>รายงานตัวผ่านระบบออนไลน์ตามวันเวลาที่นัดหมาย เดือนละ 1 ครั้ง</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>รับเงินทดแทน</h4>
+          <p>เงินจะโอนเข้าบัญชีธนาคารที่ระบุไว้ หรือผ่านพร้อมเพย์เลขบัตรประชาชน</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ชราภาพ -->
+  <div class="card">
+    <h3>🟢 กรณีเกษียณ — เงินชราภาพ</h3>
+    <p>เมื่อผู้ประกันตนอายุครบ <span class="hl">55 ปีบริบูรณ์</span> และสิ้นสุดความเป็นผู้ประกันตน จะได้รับเงินชราภาพ แบ่งเป็น:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ประเภท</th><th>เงื่อนไข</th><th>สิ่งที่ได้รับ</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-gold">บำเหน็จ</span><br><small>เงินก้อนครั้งเดียว</small></td>
+            <td>จ่ายเงินสมทบ<br><strong>น้อยกว่า 180 เดือน</strong> (ไม่ถึง 15 ปี)</td>
+            <td>ได้เงินสมทบส่วนชราภาพที่ตนเองจ่าย + ส่วนนายจ้าง + ผลตอบแทน</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-green">บำนาญ</span><br><small>รายเดือนตลอดชีวิต</small></td>
+            <td>จ่ายเงินสมทบ<br><strong>ครบ 180 เดือนขึ้นไป</strong> (15 ปีขึ้นไป)</td>
+            <td>ได้รับเงินบำนาญรายเดือนตลอดชีวิต</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box">
+      <strong>📌 สูตรคำนวณบำนาญ (สูตรเดิม ใช้ถึงปี 2569):</strong><br>
+      ส่งครบ 180 เดือน = ได้ 20% ของค่าจ้างเฉลี่ย 60 เดือนสุดท้าย<br>
+      ทุก 12 เดือนที่เกิน 180 เดือน = เพิ่มอีก 1.5%<br><br>
+      <strong>ตัวอย่าง:</strong> ส่งเงินสมทบ 20 ปี (240 เดือน) ค่าจ้างเฉลี่ย 15,000 บาท<br>
+      = 20% + (5 × 1.5%) = 27.5% × 15,000 = <span class="hl-green">4,125 บาท/เดือน ตลอดชีวิต</span>
+    </div>
+
+    <div class="info-box warning">
+      <strong>⚠️ สูตรใหม่ CARE (ตั้งแต่ปี 2574 เป็นต้นไป):</strong><br>
+      ใช้ฐานค่าจ้างเฉลี่ยตลอดชีวิตการทำงาน แทนแค่ 60 เดือนสุดท้าย โดยช่วงเปลี่ยนผ่าน (ปี 2570–2573) จะคำนวณแบบผสมระหว่างสูตรเก่าและใหม่
+    </div>
+
+    <h3 style="margin-top:24px;">ขั้นตอนการขอรับเงินชราภาพ</h3>
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>สิ้นสุดความเป็นผู้ประกันตน</h4>
+          <p>อายุครบ 55 ปี และลาออกจากงานหรือเกษียณอายุ</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>ยื่นแบบคำขอ สปส. 2-01</h4>
+          <p>ยื่นที่สำนักงานประกันสังคมสาขาใดก็ได้ พร้อมบัตรประชาชนและสำเนาบัญชีธนาคาร</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>รับเงินผ่านพร้อมเพย์หรือบัญชีธนาคาร</h4>
+          <p>แนะนำลงทะเบียนพร้อมเพย์ด้วยเลขบัตรประชาชนเพื่อความสะดวก ต้องยื่นภายใน 1 ปี</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="source-box">
+    <h4>🔗 แหล่งอ้างอิงหัวข้อที่ 2</h4>
+    <a href="https://www.prd.go.th/th/content/category/detail/id/39/iid/389197" target="_blank">• กรมประชาสัมพันธ์ — ลาออก/ถูกเลิกจ้าง ลงทะเบียนว่างงาน มี.ค. 2568</a>
+    <a href="https://money.kapook.com/view292924.html" target="_blank">• Kapook — อัปเดตปี 68 ลาออก-ถูกเลิกจ้าง ประกันสังคมจ่ายเท่าไร</a>
+    <a href="https://www.prd.go.th/th/content/category/detail/id/39/iid/387506" target="_blank">• กรมประชาสัมพันธ์ — ครม. เคาะปรับเพิ่มเงินทดแทนว่างงาน 60%</a>
+    <a href="https://www.bangkokbiznews.com/news/news-update/1162052" target="_blank">• กรุงเทพธุรกิจ — เงินบำนาญชราภาพ 2568 ผู้สูงอายุ</a>
+    <a href="https://policywatch.thaipbs.or.th/article/life-105" target="_blank">• Thai PBS Policy Watch — สูตรใหม่บำนาญ CARE เริ่ม 1 ม.ค. 2569</a>
+    <a href="https://www.thansettakij.com/economy/620565" target="_blank">• ฐานเศรษฐกิจ — สูตรคำนวณเงินชราภาพ ม.33</a>
+    <a href="https://region2.prd.go.th/th/content/category/detail/id/9/iid/48943" target="_blank">• กรมประชาสัมพันธ์ เขต 2 — ผู้ประกันตน ม.33 เกษียณ ยื่นขอเงินชราภาพ</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ==================== SECTION 3 ==================== -->
+<div class="section" id="section3">
+  <div class="section-header">
+    <div class="section-icon" style="background:#D1FAE5;color:#065F46;">🦷</div>
+    <div>
+      <h2>3. สิทธิทางทันตกรรม</h2>
+      <p>ทำฟันฟรี 900 บาทต่อปี ไม่ต้องสำรองจ่าย</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🆕 สิทธิทำฟันรูปแบบใหม่ — มีผล 1 พ.ค. 2569</h3>
+    <p>ตั้งแต่ 1 พฤษภาคม 2569 สำนักงานประกันสังคมปรับปรุงสิทธิทันตกรรมครั้งใหญ่ แยกวงเงินผ่าฟันคุดออกจากวงเงินพื้นฐาน เพิ่มสิทธิฟันเทียม และเพิ่มสิทธิฝังรากฟันเทียมที่ไม่เคยมีมาก่อน</p>
+
+    <p><strong>เงื่อนไข:</strong> จ่ายเงินสมทบมาแล้วไม่น้อยกว่า <span class="hl">3 เดือน ภายใน 15 เดือน</span>ก่อนวันรับบริการ</p>
+
+    <div class="info-box danger">
+      <strong>🔥 เปลี่ยนแปลงสำคัญ 1 พ.ค. 2569:</strong> ผ่าฟันคุดไม่ต้องแย่งวงเงิน 900 บาทอีกต่อไป — ประกันสังคมแยกกระเป๋าให้แล้ว เบิกสูงสุด 2,500 บาท/ซี่!
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>1. สิทธิพื้นฐาน — อุดฟัน ถอนฟัน ขูดหินปูน</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>สถานพยาบาล</th><th>สิทธิที่ได้รับ</th><th>วงเงิน</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag tag-blue">รพ. เอกชน / คลินิก</span></td><td>อุดฟัน, ถอนฟัน, ขูดหินปูน</td><td><strong>900 บาท/ปี</strong> (เท่าเดิม) ไม่จำกัดจำนวนครั้ง</td></tr>
+          <tr><td><span class="tag tag-green">รพ. รัฐ (คู่สัญญา)</span></td><td>อุดฟัน, ถอนฟัน, ขูดหินปูน + <strong>เกลารากฟัน, ขลิบแต่งกระดูก</strong> (เพิ่มใหม่)</td><td>ครอบคลุมตามจริง (เหมือนบัตรทอง)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>2. ผ่าฟันคุด — แยกวงเงินใหม่ (ไม่ปนกับ 900 บาท)</h3>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num" style="color:var(--teal);">1,500 บ.</div>
+        <div class="label">ผ่าไม่ซับซ้อน / ซี่</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" style="color:var(--coral);">2,500 บ.</div>
+        <div class="label">ผ่าซับซ้อน (กรอกระดูก) / ซี่</div>
+      </div>
+    </div>
+
+    <div class="info-box success">
+      <strong>✅ สิทธิเดิม vs สิทธิใหม่:</strong><br>
+      <strong>เดิม:</strong> ผ่าฟันคุดรวมอยู่ในวงเงิน 900 บ./ปี เช่น ผ่าซี่ละ 2,500 บาท ต้องจ่ายส่วนต่างเอง 1,600 บาท<br>
+      <strong>ใหม่:</strong> แยกวงเงินต่างหาก ไม่กินวงเงิน 900 บาท หากใช้บริการ รพ.รัฐ ที่ทำข้อตกลง จะครอบคลุมตามจริง ผู้ประกันตนไม่ต้องจ่ายเพิ่ม
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3. ฟันปลอมถอดได้ — ปรับเพิ่มวงเงิน</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ประเภท</th><th>สิทธิเดิม</th><th>สิทธิใหม่ (1 พ.ค. 69)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ฟันปลอมบางส่วน 1-5 ซี่</td><td>ไม่เกิน 1,300 บาท</td><td><strong>ไม่เกิน 1,500 บาท</strong></td></tr>
+          <tr><td>ฟันปลอมบางส่วน มากกว่า 5 ซี่</td><td>ไม่เกิน 1,500 บาท</td><td><strong>ไม่เกิน 2,000 บาท</strong></td></tr>
+          <tr><td>ฟันปลอมทั้งปาก (บน หรือ ล่าง)</td><td>ไม่เกิน 2,400 บาท/ชิ้น</td><td><strong>ไม่เกิน 3,000 บาท/ชิ้น</strong></td></tr>
+          <tr><td>ฟันปลอมทั้งปาก (บน+ล่าง)</td><td>ไม่เกิน 4,400 บาท</td><td><strong>ไม่เกิน 6,000 บาท</strong></td></tr>
+          <tr><td>ค่าซ่อมฟันปลอม</td><td>ไม่มีสิทธินี้</td><td><strong>เพิ่มใหม่! 900 บาท/ครั้ง</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>4. ฝังรากฟันเทียม — สิทธิใหม่ที่ไม่เคยมีมาก่อน!</h3>
+    <p>สำหรับผู้ที่สูญเสียฟันทั้งปากและไม่สามารถใส่ฟันปลอมถอดได้:</p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num" style="color:var(--purple);">17,500 บ.</div>
+        <div class="label">ค่าผ่าตัด / ราย</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" style="color:var(--blue);">3,300 บ.</div>
+        <div class="label">ค่าชุดรากฟันเทียม</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>📌 รวมถึง:</strong> ค่าติดตามผลการรักษาหลังการผ่าตัดอย่างต่อเนื่อง ทั้งนี้ต้องเข้ารับบริการที่สถานพยาบาลคู่สัญญาเท่านั้น
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💡 วิธีใช้สิทธิทำฟัน</h3>
+    <ul class="clean">
+      <li><strong>ไม่ต้องสำรองจ่าย:</strong> ใช้บัตรประชาชนใบเดียว ที่สถานพยาบาลที่ทำข้อตกลงกับประกันสังคม สังเกตป้าย "ไม่ต้องสำรองจ่าย"</li>
+      <li><strong>หากไปคลินิกนอกระบบ:</strong> สำรองจ่ายก่อน แล้วนำใบเสร็จมาเบิกคืนที่สำนักงานประกันสังคม หรือผ่านระบบ e-Self Service</li>
+      <li><strong>แม้ลาออกแล้ว:</strong> ยังคุ้มครองสิทธิทำฟันต่ออีก 6 เดือน</li>
+    </ul>
+  </div>
+
+  <div class="source-box">
+    <h4>🔗 แหล่งอ้างอิงหัวข้อที่ 3</h4>
+    <a href="https://www.thairath.co.th/news/society/2929608" target="_blank">• ไทยรัฐ — ทำฟันประกันสังคม 2569 เทียบชัดๆ สิทธิเดิม-สิทธิใหม่ (29 เม.ย. 69)</a>
+    <a href="https://www.prd.go.th/th/content/category/detail/id/31/iid/496022" target="_blank">• กรมประชาสัมพันธ์ — สิทธิทำฟันประกันสังคม 2569: อัปเกรดรูปแบบใหม่</a>
+    <a href="https://www.prachachat.net/general/news-2000362" target="_blank">• ประชาชาติธุรกิจ — เริ่มแล้ว! สิทธิทำฟันประกันสังคม 2569 รูปแบบใหม่</a>
+    <a href="https://health.kapook.com/view300643.html" target="_blank">• Kapook — ประกันสังคมทำฟัน ปี 2569 เพิ่มสิทธิใหม่</a>
+    <a href="https://theactive.thaipbs.or.th/news/public-health-20251223" target="_blank">• The Active (Thai PBS) — ถกสิทธิผ่าฟันคุดประกันสังคม 2569</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ==================== SECTION 4 ==================== -->
+<div class="section" id="section4">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FEE2E2;color:#991B1B;">🏥</div>
+    <div>
+      <h2>4. สิทธิเรื่องการเจ็บป่วย</h2>
+      <p>รักษาฟรีที่ รพ.ตามสิทธิ + เงินทดแทนขาดรายได้</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>สิทธิการรักษาพยาบาล</h3>
+    <p><strong>เงื่อนไข:</strong> จ่ายเงินสมทบมาแล้วไม่น้อยกว่า <span class="hl">3 เดือน ภายใน 15 เดือน</span>ก่อนวันรับบริการ</p>
+
+    <ul class="clean">
+      <li><strong>รักษาฟรีที่โรงพยาบาลตามสิทธิ</strong> — ทั้งผู้ป่วยนอก (OPD) และผู้ป่วยใน (IPD) โดยไม่ต้องเสียค่าใช้จ่าย</li>
+      <li><strong>กรณีฉุกเฉิน</strong> — สามารถเข้ารักษาที่ รพ. อื่นได้ภายใน 72 ชั่วโมงแรก</li>
+      <li><strong>ตรวจสุขภาพประจำปี</strong> — ตรวจได้ปีละ 1 ครั้ง ตามรายการที่กำหนด</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>เงินทดแทนการขาดรายได้ (กรณีหยุดงาน)</h3>
+    <p>หากเจ็บป่วยจนต้องหยุดงานและแพทย์สั่งให้พักรักษาตัว:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ช่วงเวลา</th><th>ผู้จ่าย</th><th>จำนวน</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>30 วันแรก</td>
+            <td>นายจ้าง (ค่าจ้างตามปกติ)</td>
+            <td>ตาม พ.ร.บ. คุ้มครองแรงงาน</td>
+          </tr>
+          <tr>
+            <td>วันที่ 31 เป็นต้นไป</td>
+            <td>ประกันสังคม</td>
+            <td><strong>50%</strong> ของค่าจ้าง (สูงสุด 8,750 บ./เดือน)<br>ครั้งละไม่เกิน 90 วัน ปีละไม่เกิน 180 วัน</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box">
+      <strong>📌 โรคเรื้อรัง / โรคร้ายแรง:</strong><br>
+      กรณีโรคเรื้อรังที่ต้องรักษาตัวนาน เช่น มะเร็ง ไตวาย จะได้รับเงินทดแทน 50% ของค่าจ้าง ครั้งละไม่เกิน 365 วัน
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>สิทธิการรักษาที่ครอบคลุม</h3>
+    <ul class="clean">
+      <li><strong>ค่ายา ค่าตรวจ ค่าผ่าตัด</strong> — ฟรีตามสิทธิที่ รพ. ตามบัตร</li>
+      <li><strong>ค่าห้อง ค่าอาหาร</strong> — กรณีนอน รพ. (ตามสิทธิสามัญ)</li>
+      <li><strong>โรคเฉพาะทาง</strong> — เช่น เคมีบำบัด การฟอกไต ฯลฯ</li>
+      <li><strong>อุปกรณ์เทียม</strong> — เช่น แขน-ขาเทียม รถเข็น ตามเกณฑ์ที่กำหนด</li>
+      <li><strong>กายภาพบำบัด</strong> — ตามที่แพทย์สั่ง</li>
+    </ul>
+
+    <div class="info-box warning">
+      <strong>⚠️ ข้อควรระวัง — สิทธิที่ไม่ครอบคลุม:</strong><br>
+      การรักษาที่ไม่ได้อยู่ในสิทธิ เช่น ศัลยกรรมเพื่อความสวยงาม การรักษาภาวะมีบุตรยาก การรักษาด้วยแพทย์ทางเลือก เป็นต้น ควรตรวจสอบกับ รพ. ตามสิทธิก่อนเสมอ
+    </div>
+  </div>
+
+  <div class="source-box">
+    <h4>🔗 แหล่งอ้างอิงหัวข้อที่ 4</h4>
+    <a href="https://policywatch.thaipbs.or.th/article/life-21" target="_blank">• Thai PBS Policy Watch — เงื่อนไข-สิทธิประโยชน์ ม.33</a>
+    <a href="https://www.cimbthai.com/th/personal/blog/lifestyle-tips/social-security-section-33.html" target="_blank">• CIMB Thai — ประกันสังคม ม.33 สิทธิประโยชน์มนุษย์เงินเดือน</a>
+    <a href="https://library.parliament.go.th/en/radioscript/rr2565-jun1" target="_blank">• หอสมุดรัฐสภา — สิทธิประโยชน์ผู้ประกันตนมาตรา 33</a>
+    <a href="https://ft.tipinsure.com/NewsAndActivities/news_content_v4/บทความ/social-security-deduction" target="_blank">• TIPINSURE — เช็กอัตราเงินสมทบประกันสังคม 2568</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ==================== SECTION 5 ==================== -->
+<div class="section" id="section5">
+  <div class="section-header">
+    <div class="section-icon" style="background:#EDE9FE;color:#5B21B6;">🎁</div>
+    <div>
+      <h2>5. สิทธิอื่นๆ ที่ควรทราบ</h2>
+      <p>คลอดบุตร, สงเคราะห์บุตร, ทุพพลภาพ, เสียชีวิต</p>
+    </div>
+  </div>
+
+  <!-- คลอดบุตร -->
+  <div class="card">
+    <h3>👶 กรณีคลอดบุตร</h3>
+    <p><strong>เงื่อนไข:</strong> จ่ายเงินสมทบมาแล้วไม่น้อยกว่า 5 เดือน ภายใน 15 เดือนก่อนคลอด</p>
+    <ul class="clean">
+      <li><strong>ค่าคลอดบุตรเหมาจ่าย:</strong> <span class="hl">15,000 บาทต่อครั้ง</span> (ไม่จำกัดจำนวนครั้ง)</li>
+      <li><strong>ค่าตรวจและฝากครรภ์:</strong> ตามเกณฑ์ที่ สปส. กำหนด (สูงสุด 5 ครั้ง รวมไม่เกิน 1,500 บาท)</li>
+      <li><strong>เงินสงเคราะห์หยุดงานคลอด:</strong> 50% ของค่าจ้าง ไม่เกิน 90 วัน (เฉพาะผู้ประกันตนหญิง สูงสุด 2 ครั้ง) จากเพดานใหม่ 17,500 บ. = สูงสุด <span class="hl-green">26,250 บาท/ครั้ง</span></li>
+    </ul>
+    <div class="info-box">
+      <strong>📌 สิทธิซ้อน:</strong> สามีที่เป็นผู้ประกันตน ม.33 ก็มีสิทธิเบิกค่าคลอดบุตรเหมาจ่าย 15,000 บาทสำหรับภรรยาได้เช่นกัน แต่จะเบิกได้เพียงฝ่ายใดฝ่ายหนึ่ง
+    </div>
+  </div>
+
+  <!-- สงเคราะห์บุตร -->
+  <div class="card">
+    <h3>👧 กรณีสงเคราะห์บุตร</h3>
+    <p><strong>เงื่อนไข:</strong> จ่ายเงินสมทบมาแล้วไม่น้อยกว่า 12 เดือน ภายใน 36 เดือน</p>
+    <ul class="clean">
+      <li><strong>เงินสงเคราะห์บุตร:</strong> <span class="hl-green">1,000 บาท/เดือน/คน</span> (ปรับขึ้นจาก 800 บาท ตั้งแต่ 1 ม.ค. 2568)</li>
+      <li><strong>จำนวนบุตร:</strong> เบิกได้ไม่เกิน 3 คนพร้อมกัน</li>
+      <li><strong>อายุบุตร:</strong> ตั้งแต่แรกเกิดจนถึงอายุ 6 ปีบริบูรณ์</li>
+      <li><strong>เงื่อนไข:</strong> ต้องเป็นบุตรที่ชอบด้วยกฎหมาย</li>
+    </ul>
+    <div class="info-box success">
+      <strong>🆕 ปรับเพิ่มปี 2568:</strong> ครม. อนุมัติปรับเพิ่มเงินสงเคราะห์บุตรจาก 800 บาท เป็น 1,000 บาท/เดือน/คน มีผลตั้งแต่ 1 มกราคม 2568
+    </div>
+  </div>
+
+  <!-- ทุพพลภาพ -->
+  <div class="card">
+    <h3>♿ กรณีทุพพลภาพ</h3>
+    <p><strong>เงื่อนไข:</strong> จ่ายเงินสมทบมาแล้วไม่น้อยกว่า 3 เดือน ภายใน 15 เดือน</p>
+    <ul class="clean">
+      <li><strong>เงินทดแทนขาดรายได้:</strong> 50% ของค่าจ้าง ตลอดชีวิต (ร่าง พ.ร.บ. ใหม่เสนอปรับเป็น 70%)</li>
+      <li><strong>ค่ารักษาพยาบาล:</strong> ตามที่จ่ายจริง ไม่เกินเดือนละ 2,000 บาท (ผู้ป่วยนอก) หรือเดือนละ 4,000 บาท (ผู้ป่วยใน)</li>
+      <li><strong>ค่าพาหนะ:</strong> รับส่งผู้ทุพพลภาพไป รพ. เดือนละไม่เกิน 500 บาท</li>
+      <li><strong>ค่าฟื้นฟูสมรรถภาพ:</strong> ตามหลักเกณฑ์ที่กำหนด</li>
+    </ul>
+  </div>
+
+  <!-- เสียชีวิต -->
+  <div class="card">
+    <h3>⚫ กรณีเสียชีวิต</h3>
+    <p><strong>เงื่อนไข:</strong> จ่ายเงินสมทบมาแล้วไม่น้อยกว่า 1 เดือน ภายใน 6 เดือน</p>
+    <ul class="clean">
+      <li><strong>ค่าทำศพ:</strong> <span class="hl">50,000 บาท</span> (จ่ายให้ผู้จัดการศพ)</li>
+      <li><strong>เงินสงเคราะห์กรณีตาย:</strong> (จากเพดานใหม่ 17,500 บ. = สูงสุด 105,000 บาท)</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ส่งเงินสมทบ</th><th>เงินสงเคราะห์ที่ได้รับ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ตั้งแต่ 36 เดือนแต่ไม่ถึง 120 เดือน</td><td>50% ของค่าจ้าง × 4 เดือน</td></tr>
+          <tr><td>ตั้งแต่ 120 เดือนขึ้นไป</td><td>50% ของค่าจ้าง × 12 เดือน</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-box">
+      <strong>📌 ผู้มีสิทธิรับเงิน:</strong> บุตร สามี/ภรรยา บิดามารดา หรือบุคคลที่ผู้ประกันตนทำหนังสือระบุไว้ล่วงหน้า
+    </div>
+  </div>
+
+  <!-- สิทธิเพิ่มเติม -->
+  <div class="card">
+    <h3>✨ สิทธิเพิ่มเติมที่ควรรู้</h3>
+    <ul class="clean">
+      <li><strong>ลดหย่อนภาษี:</strong> เงินสมทบประกันสังคมที่จ่ายระหว่างปี สามารถนำไปลดหย่อนภาษีเงินได้บุคคลธรรมดาได้เต็มจำนวน (ปี 2569 สูงสุด 10,500 บาท/ปี จากเพดานใหม่ 875 × 12 เดือน)</li>
+      <li><strong>สิทธิหลังลาออก:</strong> เมื่อลาออกจากงาน ยังคงได้รับความคุ้มครอง (เจ็บป่วย, คลอดบุตร, ทุพพลภาพ, เสียชีวิต) ต่อไปอีก 6 เดือน</li>
+      <li><strong>เปลี่ยน รพ. ตามสิทธิ:</strong> สามารถเปลี่ยนโรงพยาบาลตามสิทธิประกันสังคมได้ปีละ 1 ครั้ง</li>
+      <li><strong>ต่อสิทธิเป็น ม.39:</strong> หลังลาออก สามารถสมัครเป็นผู้ประกันตน ม.39 (ภาคสมัครใจ) เพื่อรักษาสิทธิ 6 กรณี (ไม่รวมว่างงาน) โดยจ่ายเอง 432 บาท/เดือน</li>
+      <li><strong>เช็กสิทธิออนไลน์:</strong> ตรวจสอบสิทธิและยอดเงินสะสมได้ที่ <a href="https://www.sso.go.th" target="_blank" style="color:var(--blue);">www.sso.go.th</a> หรือผ่านแอป SSO Connect</li>
+    </ul>
+  </div>
+
+  <div class="source-box">
+    <h4>🔗 แหล่งอ้างอิงหัวข้อที่ 5</h4>
+    <a href="https://www.prd.go.th/th/content/category/detail/id/39/iid/348965" target="_blank">• กรมประชาสัมพันธ์ — ครม. เห็นชอบเพิ่มเงินสงเคราะห์บุตร 1,000 บาท</a>
+    <a href="https://pathumthani.prd.go.th/th/content/category/detail/id/38/iid/321601" target="_blank">• สำนักงานประชาสัมพันธ์ ปทุมธานี — ขับเคลื่อนงานประกันสังคมปี 2568</a>
+    <a href="https://policywatch.thaipbs.or.th/article/life-48" target="_blank">• Thai PBS Policy Watch — เช็กสิทธิค่าคลอดบุตร ม.33 ม.39</a>
+    <a href="https://www.ktc.co.th/article/knowledge/salary-man/what-is-social-society" target="_blank">• KTC — ประกันสังคม คืออะไร? สิทธิมาตรา 33 39 40</a>
+    <a href="https://www.sso.go.th" target="_blank">• สำนักงานประกันสังคม (เว็บไซต์หลัก)</a>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>⚠️ ข้อสงวนสิทธิ์</strong><br>
+  ข้อมูลนี้รวบรวมจากแหล่งข้อมูลที่เชื่อถือได้ ณ เดือนพฤษภาคม 2569<br>
+  กฎระเบียบและสิทธิประโยชน์อาจมีการเปลี่ยนแปลง กรุณาตรวจสอบข้อมูลล่าสุดจาก<br>
+  <a href="https://www.sso.go.th" target="_blank" style="color:var(--gold-light);">www.sso.go.th</a> หรือสายด่วนประกันสังคม <strong>1506</strong>
+</div>
+
+<script>
+// Smooth scroll & active nav
+document.querySelectorAll('.nav-inner a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.getAttribute('href');
+    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+const sections = document.querySelectorAll('.section[id]');
+const navLinks = document.querySelectorAll('.nav-inner a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = '#' + s.id;
+  });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === current));
+});
+</script>
+</body>
+</html>
